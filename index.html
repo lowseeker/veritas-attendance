@@ -437,10 +437,10 @@ function initFirebase(){
   }
   try{
     firebase.initializeApp(firebaseConfig);
-    // App Check (reCAPTCHA v3): 이 사이트에서 온 요청만 DB 접근 허용 (콘솔에서 '적용' 시 강제)
+    // App Check (reCAPTCHA Enterprise): 이 사이트에서 온 요청만 DB 접근 허용 (콘솔에서 '적용' 시 강제)
     // (appId가 있어야 동작 — 비어 있으면 건너뜀. 실패해도 DB 연결은 계속)
     if(firebase.appCheck && firebaseConfig.appId){
-      try{ firebase.appCheck().activate(APP_CHECK_SITE_KEY, true); }
+      try{ firebase.appCheck().activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(APP_CHECK_SITE_KEY), true); }
       catch(e){ console.warn('App Check 활성화 실패', e); }
     }
     const db=firebase.database();
